@@ -14,7 +14,10 @@ title: Rocco Di Tella
 
   Using LLMs to find new black hole solutions in Einstein–Gauss–Bonnet gravity, a generalization of general relativity.
 
-## Writing
+## Papers and writing
+- **Probabilistic probes for galaxy evolution: signatures of AGN feedback via connecting the optical to the X-ray**, with Carolina Cuesta-Lazaro, Rafael Martínez-Galarza and others. *NeurIPS 2026 Workshop on Interpretability for Discovery*.
+- **[The Platonic Universe: Do Foundation Models See the Same Sky?](https://arxiv.org/abs/2509.19453)**, UniverseTBD collaboration. *ICML 2026 Workshop on Mechanistic Interpretability*.
+- **[Augmenting X-ray astronomical representations with text](https://arxiv.org/abs/2603.04516)**, with N. O. Pinciroli Vago and others. *Neural Computing and Applications* (2026).
 - **[Thinking out of distribution: what a PhD must train in the age of AI](https://doi.org/10.1093/ajeadv/uuag039)**, with Juan Gago and Joy Shi. *AJE Advances: Research in Epidemiology* (2026).
 
 ## Some previous projects
