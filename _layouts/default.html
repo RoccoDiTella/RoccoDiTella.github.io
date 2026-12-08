@@ -10,7 +10,7 @@
     <style>
       :root { --bg:#f5f0e3; --card:#e8e3d5; --text:#4a5459; --muted:#586e75; --rule:#d3cdb8; --link:#b5632d; --shadow:rgba(0,0,0,0.04); }
       html { background:var(--bg); }
-      body { margin:0 auto; max-width:710px; padding:40px 35px 64px; color:var(--text); background:var(--bg);
+      body { margin:0 auto; max-width:710px; padding:24px 35px 64px; color:var(--text); background:var(--bg);
              font-family:"EB Garamond", Garamond, Georgia, serif; font-size:19px; line-height:1.65; letter-spacing:0.01rem; font-kerning:normal; }
       a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
       h1 { font-size:29px; font-weight:400; letter-spacing:-1px; margin:0 0 4px; }
@@ -20,6 +20,10 @@
       html { scroll-behavior:smooth; } h2 { scroll-margin-top:12px; }
       .site-nav { float:right; line-height:44px; font-size:0.85em; }
       .site-nav a { color:var(--muted); margin-left:1.1em; } .site-nav a:hover { color:var(--link); text-decoration:none; } .site-nav a.on { color:var(--text); border-bottom:1px solid var(--text); }
+      header h1 { position:relative; z-index:11; display:inline-block; }
+      .topbar { position:sticky; top:0; height:0; z-index:10; width:100%; }
+      .topbar .site-nav { float:none; position:absolute; left:0; right:0; top:0; display:block; text-align:right; background:var(--bg); line-height:44px; }
+      .topbar .site-nav a:first-child { margin-left:0; }
       .contact { color:var(--muted); font-size:0.85em; margin-bottom:24px; }
       .contact svg { fill:var(--text); }
       ul { padding-left:1.2em; } li { margin:0.35em 0; }
@@ -50,6 +54,7 @@
         body { font-size:17px; padding:28px 18px 48px; }
         h1 { font-size:26px; }
         .long { display:none; } .short { display:inline; }
+        .topbar { height:auto; } .topbar .site-nav { position:static; text-align:left; line-height:1.8; padding:4px 0; }
         .site-nav { float:none; display:block; line-height:1.6; margin-bottom:6px; }
         .site-nav a { margin:0 1em 0 0; }
         .contact { font-size:0.8em; }
@@ -60,9 +65,10 @@
     </style>
   </head>
   <body>
+    <div class="topbar"><nav class="site-nav"><a href="#home" data-tab="home">Home</a><a href="#publications" data-tab="publications">Publications</a><a href="#education" data-tab="education"><span class="long">Education &amp; experience</span><span class="short">Experience</span></a><a href="#talks" data-tab="talks">Talks</a><a href="#teaching" data-tab="teaching">Teaching</a></nav></div>
     <header>
-      <nav class="site-nav"><a href="#home" data-tab="home">Home</a><a href="#publications" data-tab="publications">Publications</a><a href="#education" data-tab="education"><span class="long">Education &amp; experience</span><span class="short">Experience</span></a><a href="#talks" data-tab="talks">Talks</a><a href="#teaching" data-tab="teaching">Teaching</a></nav>
       <h1>{{ site.title }}</h1>
+      
       <div class="contact">
 
             <svg width="14" height="14" viewBox="0 0 24 24"  style="vertical-align:middle"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
