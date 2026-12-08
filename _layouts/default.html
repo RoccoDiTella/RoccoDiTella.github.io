@@ -16,6 +16,9 @@
       h2 { font-size:1.2em; font-weight:500; margin:2em 0 0.8em; }
       .affil { color:var(--muted); font-size:0.95em; margin:-14px 0 20px; }
       .tagline { font-size:1.2em; margin:0.4em 0 0; }
+      html { scroll-behavior:smooth; } h2 { scroll-margin-top:12px; }
+      .site-nav { float:right; line-height:44px; font-size:0.85em; }
+      .site-nav a { color:var(--muted); margin-left:1.1em; } .site-nav a:hover { color:var(--link); text-decoration:none; } .site-nav a.on { color:var(--link); }
       .contact { color:var(--muted); font-size:0.85em; margin-bottom:24px; }
       .contact svg { fill:var(--text); }
       ul { padding-left:1.2em; } li { margin:0.35em 0; }
@@ -28,6 +31,10 @@
       .toggle a { color:var(--muted); } .toggle a.on { color:var(--link); font-weight:600; }
       .toggle { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; margin:0 0 0.4em; }
       .hide { display:none; }
+      h3 { font-size:1em; font-weight:500; color:var(--muted); margin:1.4em 0 0.5em; letter-spacing:0.02em; }
+      .row { display:block; padding:0.35em 0; border-bottom:1px solid var(--rule); } .row:last-child { border-bottom:none; }
+      .row { display:grid; grid-template-columns:1fr auto; column-gap:1em; align-items:baseline; }
+      .row .rt { font-size:16px; grid-column:1; } .row .yr { grid-column:2; grid-row:1; white-space:nowrap; } .row .a { grid-column:1; margin-top:1px; }
       .chip { display:inline-block; font-size:12.5px; letter-spacing:0.04em; line-height:1.5; color:var(--muted); border:1px solid var(--rule); border-radius:2px; padding:0 0.55em; margin-left:0.4em; }
       .pub { position:relative; }
       .pub:has(.chips) { padding-bottom:1.9em; }
@@ -42,6 +49,8 @@
         body { font-size:17px; padding:28px 18px 48px; }
         h1 { font-size:26px; }
         .long { display:none; } .short { display:inline; }
+        .site-nav { float:none; display:block; line-height:1.6; margin-bottom:6px; }
+        .site-nav a { margin:0 1em 0 0; }
         .contact { font-size:0.8em; }
         .tagline { font-size:1.08em; }
         .pub { padding:0.8em 0.9em; }
@@ -51,6 +60,7 @@
   </head>
   <body>
     <header>
+      <nav class="site-nav"><a href="#home" data-tab="home">Home</a><a href="#publications" data-tab="publications">Publications</a><a href="#talks" data-tab="talks">Talks</a><a href="#teaching" data-tab="teaching">Teaching</a><a href="#education" data-tab="education"><span class="long">Education &amp; experience</span><span class="short">Experience</span></a></nav>
       <h1>{{ site.title }}</h1>
       <div class="contact">
 
@@ -68,7 +78,7 @@
             <a href="https://x.com/Rocco_DiTella" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24"  style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           
       </div>
-    <div class="affil">Predoctoral fellow at <a href="https://astroai.cfa.harvard.edu/">AstroAI</a>, <span class="long">Center for Astrophysics | Harvard &amp; Smithsonian</span><span class="short">CfA</span></div>
+    <div class="affil">Predoctoral fellow at <a href="https://astroai.cfa.harvard.edu/">AstroAI</a>, <span class="long">Center for Astrophysics | Harvard &amp; Smithsonian (CfA)</span><span class="short">CfA</span></div>
     </header>
     <main>
       {{ content }}
@@ -76,23 +86,41 @@
     <footer>Last updated {{ site.time | date: "%B %Y" }}</footer>
     <script>
       (function(){
-        function show(mode){
+        var main=document.querySelector('main'); if(!main) return;
+        // group elements into sections by h2 id
+        var groups={}, cur=null, order=[];
+        Array.prototype.slice.call(main.children).forEach(function(el){
+          if(el.tagName==='H2' && el.id){ cur=el.id; groups[cur]=[]; order.push(cur); }
+          (groups[cur||'_top']=groups[cur||'_top']||[]).push(el);
+        });
+        var tabs={ home:['_top','working','publications','liked'], publications:['publications'], talks:['talks'], education:['education'], teaching:['teaching'] };
+        function setPubs(mode){
           var cards=Array.prototype.slice.call(document.querySelectorAll('.pub[data-sel]'));
           var lastSel=-1; cards.forEach(function(e,i){ if(e.dataset.sel==='1') lastSel=i; });
           var peeked=false;
           cards.forEach(function(e,i){
             var hidden = mode==='sel' && e.dataset.sel!=='1';
-            e.classList.remove('peek');
-            e.classList.toggle('hide', hidden);
-            e.onclick = null;
-            if (hidden && !peeked && i>lastSel) { peeked=true; e.classList.add('peek'); e.onclick=function(){ show('all'); }; }
+            e.classList.remove('peek'); e.classList.toggle('hide', hidden); e.onclick=null;
           });
-          document.querySelectorAll('.toggle a').forEach(function(a){ a.classList.toggle('on', a.dataset.show===mode); });
         }
-        document.querySelectorAll('.toggle a').forEach(function(a){
-          a.addEventListener('click', function(ev){ ev.preventDefault(); show(a.dataset.show); });
+        function go(tab){
+          if(!tabs[tab]) tab='home';
+          Object.keys(groups).forEach(function(k){
+            var show = tabs[tab].indexOf(k)>=0;
+            groups[k].forEach(function(el){ el.style.display = show ? '' : 'none'; });
+          });
+          var aff=document.querySelector('.affil'); if(aff) aff.style.display = tab==='home' ? '' : 'none';
+          var pubH=document.getElementById('publications');
+          if(pubH) pubH.textContent = tab==='home' ? 'Selected publications' : 'Publications';
+          setPubs(tab==='home' ? 'sel' : 'all');
+          document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===tab); });
+          if(history.replaceState) history.replaceState(null,'', tab==='home' ? location.pathname : '#'+tab);
+          window.scrollTo(0,0);
+        }
+        document.querySelectorAll('.site-nav a').forEach(function(a){
+          a.addEventListener('click', function(ev){ ev.preventDefault(); go(a.dataset.tab); });
         });
-        show('sel');
+        go((location.hash||'#home').slice(1));
       })();
     </script>
   </body>
