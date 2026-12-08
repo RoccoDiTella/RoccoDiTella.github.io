@@ -13,7 +13,6 @@ title: Rocco Di Tella
 ## Publications {#publications}
 
 <section class="pubs">
-<p class="muted"><small>* equal contribution</small></p>
 
 <div class="pub" data-sel="1"><div class="t">Probabilistic probes for galaxy evolution: signatures of AGN feedback via connecting the optical to the X-ray</div>
 <div class="a"><b>R. Di Tella</b>, C. Cuesta-Lazaro, R. L. Böttger, J. R. Reeves, R. Martínez-Galarza</div>
@@ -60,6 +59,7 @@ title: Rocco Di Tella
 <div class="a">F. Cavanna, C. Pallavicini, V. Milano, J. Cuiule, <b>R. Di Tella</b>, P. González, E. Tagliazucchi</div>
 <div class="v"><em>Journal of Psychedelic Studies</em>, 2021</div>
 <div class="l"><a href="https://doi.org/10.1556/2054.2021.00172">article</a></div><div class="chips"><span class="chip">neuro</span></div></div>
+<p class="muted"><small>* equal contribution</small></p>
 </section>
 
 ## Talks {#talks}
