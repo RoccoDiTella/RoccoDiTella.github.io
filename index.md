@@ -17,7 +17,7 @@ title: Rocco Di Tella
 
 <div class="pub" data-sel="1"><div class="t">Probabilistic probes for galaxy evolution: signatures of AGN feedback via connecting the optical to the X-ray</div>
 <div class="a"><b>R. Di Tella</b>, C. Cuesta-Lazaro, R. L. Böttger, J. R. Reeves, R. Martínez-Galarza</div>
-<div class="v"><em>NeurIPS Workshop on Interpretability for Discovery</em>, 2026; also at the NeurIPS workshops on Machine Learning and the Physical Sciences (ML4PS) and Representations for the Physical Sciences (RPS)</div>
+<div class="v">NeurIPS workshops (<em>Interpretability for Discovery</em>; <em>Machine Learning and the Physical Sciences</em>; <em>Representations for the Physical Sciences</em>), 2026</div>
 <div class="l"><a href="https://openreview.net/forum?id=hrcDSIlR90">OpenReview</a> <a href="https://github.com/RoccoDiTella/aion-flow_v2">code</a></div><div class="chips"><span class="chip">astro</span><span class="chip">interp</span></div></div>
 
 <div class="pub" data-sel="1"><div class="t">Thinking out of distribution: what a PhD must train in the age of AI</div>
@@ -35,9 +35,9 @@ title: Rocco Di Tella
 <div class="v"><em>ICML Workshop on Mechanistic Interpretability</em>, 2026</div>
 <div class="l"><a href="https://arxiv.org/abs/2509.19453">arXiv</a></div><div class="chips"><span class="chip">astro</span><span class="chip">interp</span></div></div>
 
-<div class="pub" data-sel="1"><div class="t">Augmenting representations with scientific papers</div>
+<div class="pub" data-sel="1"><div class="t">Augmenting X-ray astronomical representations with text</div>
 <div class="a">N. O. Pinciroli Vago, <b>R. Di Tella</b>, C. Cuesta-Lazaro, M. J. Smith, C. Garraffo, R. Martínez-Galarza</div>
-<div class="v"><em>Neural Computing and Applications</em>, 2026 (as "Augmenting X-ray astronomical representations with text"); also at the <em>ICLR Workshop on Foundation Models for Science</em></div>
+<div class="v"><em>Neural Computing and Applications</em>, 2026; earlier version at the <em>ICLR Workshop on Foundation Models for Science</em></div>
 <div class="l"><a href="https://arxiv.org/abs/2603.04516">arXiv</a></div><div class="chips"><span class="chip">astro</span><span class="chip">ML</span></div></div>
 
 <div class="pub" data-sel="0"><div class="t">Evaluating Self-Supervised Objectives for Spectroscopic Satellite Embeddings</div>
