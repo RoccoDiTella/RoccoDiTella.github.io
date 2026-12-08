@@ -28,6 +28,10 @@
       .toggle a { color:var(--muted); } .toggle a.on { color:var(--link); font-weight:600; }
       .toggle { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; margin:0 0 0.4em; }
       .hide { display:none; }
+      .chip { display:inline-block; font-size:12.5px; letter-spacing:0.04em; line-height:1.5; color:var(--muted); border:1px solid var(--rule); border-radius:2px; padding:0 0.55em; margin-left:0.4em; }
+      .pub { position:relative; }
+      .pub:has(.chips) { padding-bottom:1.9em; }
+      .chips { position:absolute; right:1.2em; bottom:0.6em; }
       .pub.peek { display:block; max-height:2.4em; overflow:hidden; cursor:pointer; opacity:0.9;
                   -webkit-mask-image:linear-gradient(to bottom, #000 0%, transparent 100%); mask-image:linear-gradient(to bottom, #000 0%, transparent 100%); }
       .yr { color:var(--muted); font-size:14px; margin-left:0.4em; }
