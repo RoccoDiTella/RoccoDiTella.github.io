@@ -37,6 +37,16 @@
       .yr { color:var(--muted); font-size:14px; margin-left:0.4em; }
       .pub .a + .t { margin-top:0.2em; }
       footer { margin-top:56px; color:var(--muted); font-size:0.8em; }
+      .short { display:none; }
+      @media (max-width: 560px) {
+        body { font-size:17px; padding:28px 18px 48px; }
+        h1 { font-size:26px; }
+        .long { display:none; } .short { display:inline; }
+        .contact { font-size:0.8em; }
+        .tagline { font-size:1.08em; }
+        .pub { padding:0.8em 0.9em; }
+        .chips { right:0.9em; }
+      }
     </style>
   </head>
   <body>
@@ -58,7 +68,7 @@
             <a href="https://x.com/Rocco_DiTella" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24"  style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           
       </div>
-    <div class="affil">Predoctoral fellow at <a href="https://astroai.cfa.harvard.edu/">AstroAI</a>, Center for Astrophysics | Harvard &amp; Smithsonian</div>
+    <div class="affil">Predoctoral fellow at <a href="https://astroai.cfa.harvard.edu/">AstroAI</a>, <span class="long">Center for Astrophysics | Harvard &amp; Smithsonian</span><span class="short">CfA</span></div>
     </header>
     <main>
       {{ content }}
