@@ -46,7 +46,7 @@ title: Rocco Di Tella
 
 
 <div class="pub" data-sel="0"><div class="t">Convolutional neural networks as models of human visual attention</div>
-<div class="a"><b>R. Di Tella</b>; advisors E. Tagliazucchi and G. Kreiman (<a href="https://klab.tch.harvard.edu/">Kreiman Lab</a>, HMS)</div>
+<div class="a"><b>R. Di Tella</b>; advisors E. Tagliazucchi and G. Kreiman</div>
 <div class="v">Licenciatura thesis, Universidad de Buenos Aires, 2024</div>
 <div class="l"><a href="https://bibliotecadigital.exactas.uba.ar/">thesis</a></div><div class="chips"><span class="chip">neuro</span><span class="chip">ML</span></div></div>
 
