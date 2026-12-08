@@ -1,7 +1,3 @@
-theme: jekyll-theme-tactile
 title: Rocco Di Tella
-
-header_pages:
-  - index.md
-  - projects.md
-  - blog.md
+plugins:
+  - jekyll-seo-tag
